@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="月亮岛横屏网页游戏原型：在白化病主题的月光岛上完成照护任务、收集月相并拼成自己的七日夜空。"
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%2314112c'/%3E%3Ccircle cx='39' cy='26' r='18' fill='%23f2c77a'/%3E%3Ccircle cx='27' cy='22' r='17' fill='%2314112c'/%3E%3C/svg%3E" />
+    <title>月亮岛 · 横屏互动原型</title>
+  </head>
+  <body data-theme="night" data-contrast="normal" data-motion="full" data-font="normal">
+    <div id="app" class="app-shell">
+      <div class="ambient" aria-hidden="true">
+        <div class="ambient__star ambient__star--one"></div>
+        <div class="ambient__star ambient__star--two"></div>
+        <div class="ambient__star ambient__star--three"></div>
+        <div class="ambient__cloud ambient__cloud--left"></div>
+        <div class="ambient__cloud ambient__cloud--right"></div>
+      </div>
+
+      <header class="hud">
+        <div class="hud__brand">
+          <span class="brand-orbit" aria-hidden="true"><i></i></span>
+          <div>
+            <p class="eyebrow">MOON ISLAND</p>
+            <h1>月亮岛</h1>
+          </div>
+        </div>
+
+        <div class="hud__quest" aria-live="polite">
+          <span class="hud__quest-icon" aria-hidden="true">✦</span>
+          <div>
+            <small>今晚的照护</small>
+            <strong id="hud-quest-text">完成两件小事，让一块月相回到天空</strong>
+          </div>
+          <span id="hud-task-count" class="hud__pill">1 / 3</span>
+        </div>
+
+        <div class="hud__resources" aria-label="成长资源">
+          <div class="resource" title="月光值">
+            <span class="resource__icon resource__icon--star" aria-hidden="true"></span>
+            <div><strong id="hud-stars">12</strong><small>月光值</small></div>
+          </div>
+          <div class="resource" title="本周月相碎片">
+            <span class="resource__icon resource__icon--moon" aria-hidden="true"></span>
+            <div><strong id="hud-fragments">6/7</strong><small>七月相</small></div>
+          </div>
+          <button id="search-button" class="hud-button" type="button" aria-label="在月亮岛搜索">
+            <span aria-hidden="true">⌕</span><span>搜索</span>
+          </button>
+          <button id="settings-button" class="hud-button hud-button--icon" type="button" aria-label="打开设置">
+            <span aria-hidden="true">☾</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="game-stage" id="game-stage" aria-label="月光岛地图">
+        <div id="game-container" class="game-container"></div>
+        <div class="stage-vignette" aria-hidden="true"></div>
+
+        <section class="welcome-card" id="welcome-card" aria-labelledby="welcome-title">
+          <p class="eyebrow">给月亮天使们的日常</p>
+          <h2 id="welcome-title">今晚，想去哪里？</h2>
+          <p>点击岛上的地点，月亮宝宝会和兔兔一起走过去。</p>
+          <div class="welcome-card__actions">
+            <button type="button" data-go-location="moon-house">先去月屋</button>
+            <button type="button" id="open-guide" class="secondary">怎么玩</button>
+          </div>
+        </section>
+
+        <div class="map-compass" aria-hidden="true">
+          <span>N</span>
+          <i></i>
+          <small>灯光越亮，越靠近此刻</small>
+        </div>
+
+        <div class="travel-status" id="travel-status" role="status" aria-live="polite">
+          <span class="travel-status__dot"></span>
+          <span id="travel-status-text">月亮宝宝在码头等你</span>
+        </div>
+
+        <nav class="place-dock" aria-label="月光岛地点">
+          <button type="button" data-go-location="moon-house" class="place-dock__item">
+            <span class="place-dock__no">01</span>
+            <span class="place-dock__icon place-dock__icon--art place-dock__icon--moon-house" aria-hidden="true"></span>
+            <span><b>月屋</b><small>照护与心情</small></span>
+          </button>
+          <button type="button" data-go-location="star-plaza" class="place-dock__item">
+            <span class="place-dock__no">02</span>
+            <span class="place-dock__icon place-dock__icon--star" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M12 3.2 14.6 8.7 20.6 9.5 16.2 13.7 17.3 19.7 12 16.9 6.7 19.7 7.8 13.7 3.4 9.5 9.4 8.7Z"/>
+              </svg>
+            </span>
+            <span><b>星光广场</b><small>同伴与回应</small></span>
+          </button>
+          <button type="button" data-go-location="story-theater" class="place-dock__item">
+            <span class="place-dock__no">03</span>
+            <span class="place-dock__icon place-dock__icon--art place-dock__icon--story-theater" aria-hidden="true"></span>
+            <span><b>潮声剧场</b><small>听见真实故事</small></span>
+          </button>
+          <button type="button" data-go-location="moon-academy" class="place-dock__item">
+            <span class="place-dock__no">04</span>
+            <span class="place-dock__icon place-dock__icon--art place-dock__icon--moon-academy" aria-hidden="true"></span>
+            <span><b>月读学院</b><small>看懂，再行动</small></span>
+          </button>
+          <button type="button" data-go-location="journal-workshop" class="place-dock__item">
+            <span class="place-dock__no">05</span>
+            <span class="place-dock__icon place-dock__icon--art place-dock__icon--journal-workshop" aria-hidden="true"></span>
+            <span><b>手札工坊</b><small>七日夜空</small></span>
+          </button>
+        </nav>
+      </main>
+
+      <aside id="zone-panel" class="zone-panel" aria-hidden="true" aria-labelledby="zone-title">
+        <div class="zone-panel__hero">
+          <img id="zone-image" src="" alt="" />
+          <div class="zone-panel__wash"></div>
+          <button id="zone-close" class="round-button" type="button" aria-label="回到地图">×</button>
+          <div class="zone-panel__heading">
+            <p id="zone-kicker" class="eyebrow"></p>
+            <h2 id="zone-title"></h2>
+            <p id="zone-description"></p>
+          </div>
+        </div>
+        <div class="zone-panel__body">
+          <div id="zone-content"></div>
+        </div>
+      </aside>
+
+      <div id="modal-root"></div>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <div id="sr-status" class="sr-only" aria-live="polite"></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

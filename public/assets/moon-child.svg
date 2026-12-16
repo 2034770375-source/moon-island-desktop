@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 250" width="180" height="250" role="img" aria-label="戴宽檐帽和滤光镜的月亮宝宝">
+  <title>月亮宝宝</title>
+  <defs>
+    <linearGradient id="coat" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9d82e2"/>
+      <stop offset=".6" stop-color="#7157af"/>
+      <stop offset="1" stop-color="#493a7d"/>
+    </linearGradient>
+    <linearGradient id="hat" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0dfb8"/>
+      <stop offset="1" stop-color="#bb8d73"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop offset="0" stop-color="#f5d58a" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#8a6ac8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <ellipse cx="90" cy="140" rx="80" ry="105" fill="url(#halo)"/>
+  <path d="M60 199 C59 181 69 172 82 169 L103 169 C119 173 127 183 123 200 L119 231 H65Z" fill="url(#coat)"/>
+  <path d="M73 203 L91 218 L109 203" fill="none" stroke="#f3cf89" stroke-width="3" stroke-linecap="round"/>
+  <path d="M42 146 C30 173 35 204 51 222" fill="none" stroke="#d3c2e5" stroke-width="12" stroke-linecap="round"/>
+  <path d="M139 145 C153 172 150 203 136 220" fill="none" stroke="#d3c2e5" stroke-width="12" stroke-linecap="round"/>
+  <ellipse cx="53" cy="225" rx="11" ry="8" fill="#d6a69f" transform="rotate(-16 53 225)"/>
+  <ellipse cx="134" cy="223" rx="11" ry="8" fill="#d6a69f" transform="rotate(16 134 223)"/>
+  <path d="M76 231 V243 M108 231 V243" stroke="#403458" stroke-width="12" stroke-linecap="round"/>
+  <ellipse cx="89" cy="102" rx="40" ry="42" fill="#f2dfd3"/>
+  <path d="M52 100 C48 65 66 45 91 44 C119 43 137 67 129 105 C121 88 105 78 82 79 C67 79 58 87 52 100Z" fill="#f6f1f7"/>
+  <path d="M55 87 C50 62 65 37 92 34 C121 31 140 55 134 84 C119 72 105 68 87 71 C75 73 64 78 55 87Z" fill="url(#hat)"/>
+  <path d="M25 91 C50 75 130 75 156 92 C137 112 47 112 25 91Z" fill="url(#hat)"/>
+  <path d="M25 91 C47 100 132 99 156 92" fill="none" stroke="#f3e5cb" stroke-width="5" stroke-linecap="round"/>
+  <rect x="58" y="91" width="64" height="23" rx="11" fill="#25223a"/>
+  <path d="M73 96 C78 92 84 92 88 97 M102 97 C107 92 113 92 118 96" fill="none" stroke="#8fa9c7" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+  <path d="M87 121 C93 125 101 124 106 120" fill="none" stroke="#b97486" stroke-width="3" stroke-linecap="round"/>
+  <path d="M49 75 C57 52 73 40 91 36" fill="none" stroke="#fff5df" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  <path d="M138 126 C149 119 158 124 165 133 C156 141 146 139 138 134Z" fill="#f2c57c" opacity=".2"/>
+  <path d="M154 128 L158 136 L167 137 L160 143 L162 152 L154 147 L146 152 L148 143 L141 137 L150 136Z" fill="#f2c57c" filter="url(#glow)"/>
+</svg>
